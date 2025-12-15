@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>THE LOFT HUB | Insights</title>
+
+<style>
+body{
+  font-family:Poppins,Arial;
+  background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+  color:white;
+  text-align:center;
+  margin:0;
+}
+h2{margin:30px 0;}
+.box{
+  display:inline-block;
+  background:rgba(255,255,255,0.1);
+  padding:25px;
+  margin:15px;
+  border-radius:16px;
+  width:200px;
+}
+</style>
+</head>
+
+<body>
+<h2>THE LOFT HUB – Booking Insights</h2>
+
+<div class="box">Total Requests<br><b id="t">0</b></div>
+<div class="box">Approved<br><b id="a">0</b></div>
+<div class="box">Rejected<br><b id="r">0</b></div>
+<div class="box">Pending<br><b id="p">0</b></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+import { getFirestore, collection, onSnapshot }
+from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBcBnlUHDuUBILRKYG982lZuuDWQIBp_ew",
+  authDomain: "the-loft-hub-7fb9f.firebaseapp.com",
+  projectId: "the-loft-hub-7fb9f",
+  storageBucket: "the-loft-hub-7fb9f.firebasestorage.app",
+  messagingSenderId: "266705224892",
+  appId: "1:266705224892:web:ab3248523bfa7aa888bcb9"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+onSnapshot(collection(db,"bookings"),snap=>{
+  let T=0,A=0,R=0,P=0;
+  snap.forEach(d=>{
+    T++;
+    if(d.data().status==="Approved")A++;
+    if(d.data().status==="Rejected")R++;
+    if(d.data().status==="Pending")P++;
+  });
+  t.innerText=T;
+  a.innerText=A;
+  r.innerText=R;
+  p.innerText=P;
+});
+</script>
+</body>
+</html>
